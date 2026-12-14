@@ -182,6 +182,7 @@ void ShowToast(const std::wstring& text, int kind = 0, const std::wstring& actio
                std::function<void()> action = nullptr);
 void ApplyKeepAwake();
 void ApplyLanguage();
+void ApplyTaskbarMode();    // re-fit the window: whole monitor (taskbar hidden) or work area (taskbar visible)
 std::wstring RoomTitle();   // the room name, or "Meeting Room" in the UI language when none is set
 void RefreshAutostart();
 bool IsLight();

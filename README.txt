@@ -1,4 +1,4 @@
-RoomHome 1.3.0 - meeting-room home screen for Windows 11 (x64, x86, ARM64)
+RoomHome 1.4.0 - meeting-room home screen for Windows 11 (x64, x86, ARM64)
 ==========================================================================
 (ภาษาไทย: README.th.txt)
 
@@ -85,8 +85,10 @@ Settings
 Language (Auto / English / ไทย), room name, subtitle, 12/24-hour clock, first day of the
 week, Start with Windows, Keep screen on, Ambient clock (dims to a slowly moving clock
 after 5/15/30 idle minutes, which also protects TVs from burn-in), Admin PIN, Appearance
-(Auto / Dark / Light), accent colour, a dark-mode wallpaper and a light-mode wallpaper
-(any JPG/PNG; empty = built-in aurora), Edit home screen, Exit RoomHome.
+(Auto / Dark / Light), Taskbar (Hidden = RoomHome covers the whole screen; Visible = the
+Windows taskbar stays pinned on screen and RoomHome fits beside it), accent colour, a
+dark-mode wallpaper and a light-mode wallpaper (any JPG/PNG; empty = built-in aurora),
+Edit home screen, Exit RoomHome.
 
 Admin PIN (optional): when set, renaming, Settings and dock editing ask for it; the
 unlock lasts 5 minutes. Alt+F4 does not close RoomHome; use Settings > Exit RoomHome.
@@ -105,17 +107,17 @@ RoomHome.exe as RoomHome.defaults.json: it is used for every user who has no set
 Extra keys: "language" ("auto", "en", "th"), "dockSlots" (3-8), "volumeStep" (1-20 %),
 "monitor" (0 = main display, 1..n = a specific display), "camera" and "cameraId" (the
 room camera's name and USB ID, written "USB\\VID_046D&PID_085E" in the file; empty = the
-first USB camera seen), "cameraMirror" (true / false).
+first USB camera seen), "cameraMirror" (true / false), "taskbar" ("hidden" / "visible").
 
 Installing
 ----------
-RoomHome-1.3.0-setup.exe picks the right build for the PC and asks for a language
+RoomHome-1.4.0-setup.exe picks the right build for the PC and asks for a language
 (English or Thai), which RoomHome then uses until Settings > Language says otherwise.
 Options during setup: Start with Windows (for all users) and a desktop shortcut.
 Silent install (language = the Windows display language unless /LANG is given):
-    RoomHome-1.3.0-setup.exe /S [/LANG=en|th] [/NOAUTOSTART] [/DESKTOP] [/ARCH=x64|x86|arm64] [/D=C:\Folder]
+    RoomHome-1.4.0-setup.exe /S [/LANG=en|th] [/NOAUTOSTART] [/DESKTOP] [/ARCH=x64|x86|arm64] [/D=C:\Folder]
 Uninstall from Settings > Apps, or "C:\Program Files\RoomHome\Uninstall.exe" /S.
-The portable files RoomHome-1.3.0-<arch>.exe need no installation.
+The portable files RoomHome-1.4.0-<arch>.exe need no installation.
 
 Command line
 ------------

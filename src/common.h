@@ -36,7 +36,7 @@
 using Microsoft::WRL::ComPtr;
 
 #define APP_NAME     L"RoomHome"
-#define APP_VERSION  L"1.3.0"
+#define APP_VERSION  L"1.4.0"
 #define APP_CLASS    L"RoomHome.MainWindow"
 
 #if defined(_M_ARM64)

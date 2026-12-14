@@ -29,7 +29,8 @@ English and Thai (ภาษาไทย) · x64, x86 (32-bit) and ARM64 · one s
   - Light/dark switch, Settings, and Shut down / Restart (press and hold to confirm).
 - **Editing**: press and hold any widget or app, then drag to reorder, tap to edit, or remove (with Undo).
 - **Settings**: language, room name and subtitle, 12/24-hour clock, first day of the week, light/dark/auto
-  appearance, accent colour, separate dark and light wallpapers, Start with Windows, Keep screen on, an
+  appearance, taskbar hidden (full screen) or visible (pinned on screen, RoomHome fits beside it), accent
+  colour, separate dark and light wallpapers, Start with Windows, Keep screen on, an
   ambient clock that dims the screen when idle (protects TVs from burn-in), and an optional admin PIN that
   locks settings and editing.
 - **Input**: touch, mouse, keyboard and presentation remotes (arrow keys + Enter).
@@ -58,7 +59,7 @@ Get the latest version from [Releases](../../releases):
 Silent install for deploying to many rooms:
 
 ```text
-RoomHome-1.3.0-setup.exe /S [/LANG=en|th] [/NOAUTOSTART] [/DESKTOP] [/ARCH=x64|x86|arm64] [/D=C:\Folder]
+RoomHome-1.4.0-setup.exe /S [/LANG=en|th] [/NOAUTOSTART] [/DESKTOP] [/ARCH=x64|x86|arm64] [/D=C:\Folder]
 ```
 
 | Switch | Effect |

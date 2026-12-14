@@ -461,6 +461,9 @@ static void SheetSettings() {
     if (lg != g.cfg.language) Defer([lg] { g.cfg.language = lg; SaveConfig(); ApplyLanguage(); ShowToast(L"Language changed", 1); });
     int th = Segmented(Id("set.theme"), Row(rx, y, colW, L"Appearance", L"Auto follows Windows", 340.f), { L"Auto", L"Dark", L"Light" }, g.cfg.theme);
     if (th != g.cfg.theme) SetTheme(th);
+    int tb = Segmented(Id("set.taskbar"), Row(rx, y, colW, L"Taskbar", L"Visible = pinned on screen", 340.f),
+                       { L"Hidden", L"Visible" }, g.cfg.showTaskbar ? 1 : 0);
+    if (tb != (g.cfg.showTaskbar ? 1 : 0)) Defer([tb] { g.cfg.showTaskbar = tb == 1; SaveConfig(); ApplyTaskbarMode(); });
     Box ac = Row(rx, y, colW, L"Accent", L"", 8 * 46.f);
     for (int i = 0; i < kAccentCount; i++) {
         Box sw{ ac.x + i * 46.f, ac.y, 46.f, ac.h };

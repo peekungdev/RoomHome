@@ -210,6 +210,10 @@ const Pair kThai[] = {
     { L"Admin PIN removed", L"ลบ PIN ผู้ดูแลแล้ว" },
     { L"Admin PIN set", L"ตั้ง PIN ผู้ดูแลแล้ว" },
     { L"Language changed", L"เปลี่ยนภาษาแล้ว" },
+    { L"Taskbar", L"แถบงาน" },
+    { L"Visible = pinned on screen", L"แสดง = ปักไว้บนจอ" },
+    { L"Hidden", L"ซ่อน" },
+    { L"Visible", L"แสดง" },
 
     // ---- power
     { L"Power", L"พลังงาน" },

@@ -14,6 +14,7 @@
   "volumeStep": 5,
   "adminPin": "",
   "monitor": 0,
+  "taskbar": "hidden",
   "camera": "",
   "cameraId": "",
   "cameraMirror": true,

@@ -270,7 +270,8 @@ static BOOL CALLBACK MonEnum(HMONITOR m, HDC, LPRECT, LPARAM lp) {
     MONITORINFO mi{ sizeof(mi) };
     if (GetMonitorInfoW(m, &mi)) {
         auto* v = (std::vector<std::pair<bool, RECT>>*)lp;
-        v->push_back({ (mi.dwFlags & MONITORINFOF_PRIMARY) != 0, mi.rcMonitor });
+        // taskbar hidden: cover the whole monitor; taskbar visible: only the work area beside it
+        v->push_back({ (mi.dwFlags & MONITORINFOF_PRIMARY) != 0, g.cfg.showTaskbar ? mi.rcWork : mi.rcMonitor });
     }
     return TRUE;
 }
@@ -286,6 +287,13 @@ static RECT TargetRect() {
     if (g.cfg.monitor > 0 && g.cfg.monitor <= (int)mons.size()) return mons[g.cfg.monitor - 1].second;
     if (!mons.empty()) return mons[0].second;
     return RECT{ 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN) };
+}
+
+void ApplyTaskbarMode() {
+    if (g.hwnd && !g.windowed && !g.screenshot) {
+        RECT r = TargetRect();
+        SetWindowPos(g.hwnd, nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+    }
 }
 
 static void PlaceWindow() {
@@ -577,6 +585,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         CameraAppActive(wp != 0);
         break;
     case WM_SETTINGCHANGE:
+        if (wp == SPI_SETWORKAREA && g.cfg.showTaskbar) ApplyTaskbarMode();   // the taskbar moved or changed size
         if (lp && wcscmp((const wchar_t*)lp, L"ImmersiveColorSet") == 0) {
             g.systemLight = SystemPrefersLight();
             RequestFrame();

@@ -8,7 +8,7 @@ rem build tools (found with vswhere; or set VCVARS to vcvarsall.bat), and NSIS 3
 rem (or set MAKENSIS). Works on an x64 or an ARM64 Windows build machine.
 setlocal
 set ROOT=%~dp0
-set VER=1.3.0
+set VER=1.4.0
 if not defined MAKENSIS set "MAKENSIS=%ProgramFiles(x86)%\NSIS\makensis.exe"
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if defined VCVARS goto :havevc

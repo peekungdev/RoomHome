@@ -188,6 +188,12 @@ try {
     Start-Sleep -Milliseconds 500
     Check 'language back to Auto' ((ReadCfg).language -eq 'auto')
     Check 'room name kept through the switches' ((ReadCfg).roomName -eq 'Board Room 3')
+    Click $h 1450 414                      # Taskbar: "Visible"
+    Start-Sleep -Milliseconds 500
+    Check 'taskbar set to visible' ((ReadCfg).taskbar -eq 'visible')
+    Click $h 1280 414                      # Taskbar: "Hidden"
+    Start-Sleep -Milliseconds 500
+    Check 'taskbar set back to hidden' ((ReadCfg).taskbar -eq 'hidden')
 } finally { Check 'run 4 closed its own window' (StopApp $p $h) }
 
 # ---- run 5 (-Camera only): the camera test sheet shows the room camera live, and lets it go when closed
